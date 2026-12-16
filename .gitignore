@@ -1,0 +1,16 @@
+# Ada
+*.o
+*.ali
+b~*
+mutex_template
+peterson
+dekker
+bakery
+
+# Wyniki symulacji
+traces.txt
+*.log
+
+# Edytory
+.vscode/
+.idea/
