@@ -3,7 +3,7 @@ with Ada.Numerics.Float_Random; use Ada.Numerics.Float_Random;
 with Random_Seeds; use Random_Seeds;
 with Ada.Real_Time; use Ada.Real_Time;
 
-procedure  Mutex_Template is
+procedure  Peterson is
 
 
 -- Processes 
@@ -199,10 +199,8 @@ procedure  Mutex_Template is
       while Flag(1 - Process.Id) -- jesli przeciwny chce wejsc 
          and then Turn = 1 - Process.Id -- i jest jego kolej
       loop
-         null; -- w przeciwnym przypadku wykonaj
+         null; -- to czekaj
       end loop;
-
-Change_State(CRITICAL_SECTION);
       Change_State( CRITICAL_SECTION ); -- starting CRITICAL_SECTION
 
       -- CRITICAL_SECTION - start
@@ -235,5 +233,5 @@ begin
     Process_Tasks(I).Start;
   end loop;
 
-end Mutex_Template;
+end Peterson;
 
